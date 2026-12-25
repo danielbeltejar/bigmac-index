@@ -21,14 +21,14 @@ class MySQLGet(object):
 
         currencies = {country['country']: country['currency'] for country in countries}
 
-        query = f"""
+        query = """
             SELECT DISTINCT  bp.country, bp.price, bp.date
             FROM bigmac_prices AS bp
-            WHERE bp.country = '{country}';
+            WHERE bp.country = %s;
         """
 
         # Ejecutar la consulta
-        cursor.execute(query)
+        cursor.execute(query, (country,))
         results = cursor.fetchall()
 
         # Close the cursor and connection
