@@ -15,6 +15,7 @@ ENV PYTHONUNBUFFERED 1
 # Install system dependencies
 RUN apk add --no-cache mariadb-connector-c \
     && apk add --no-cache --virtual .build-deps mariadb-connector-c-dev gcc musl-dev \
+    && apk upgrade --no-cache \
     && rm -rf /var/cache/apk/*
 
 # Create the app directory
