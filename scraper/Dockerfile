@@ -1,4 +1,4 @@
-FROM python:3.11-alpine
+FROM python:3.11-alpine3.23
 
 # Create a non-root user to run the application
 RUN adduser -D appuser
